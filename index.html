@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For You </title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #fff1f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+    width: 340px;
+    position: relative;
+  }
+
+  h2 {
+    color: #6b4f5f;
+    margin-bottom: 6px;
+  }
+
+  #caption {
+    color: #9a6b7c;
+    font-size: 14px;
+    min-height: 20px;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    border: none;
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: absolute;
+  }
+
+  #yes {
+    background: #f6b1cc;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #no {
+    background: #e6e6e6;
+    color: #555;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* 💌 CUTE CARD */
+  .love-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+    animation: popIn 0.6s ease;
+  }
+
+  .love-card h3 {
+    color: #f39ac1;
+    margin-bottom: 10px;
+  }
+
+  .love-card p {
+    color: #6b4f5f;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  @keyframes popIn {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+  <h2>Will you be mine? (pls) </h2>
+  <div id="caption">You technically have a choice. But not at the same time.</div>
+
+  <div class="buttons">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
+  const caption = document.getElementById("caption");
+  const main = document.getElementById("main");
+
+  let yesScale = 1;
+  let tries = 0;
+
+  const captions = [
+    "nice try.",
+    "absolutely not.",
+    "you thought lolz lmao",
+    "stop chasing me, BRO LEAVE.",
+    "just click yes omg, not that hard dhaaran",
+    "YES IS RIGHT THERE, fuckass",
+    "pls.. u are so bad but i love it that you are bad at it.",
+    "YESSS JUST CLICK THE YESS BRO", 
+    "Dhaaran its not that tough..."
+  ];
+
+  function moveNo() {
+    const x = Math.random() * 220 - 110;
+    const y = Math.random() * 90 + 30;
+    noBtn.style.transform = `translate(${x}px, ${y}px) scale(0.7)`;
+  }
+
+  noBtn.addEventListener("mouseenter", () => {
+    tries++;
+    moveNo();
+
+    yesScale += 0.25;
+    yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+
+    caption.textContent = captions[Math.min(tries - 1, captions.length - 1)];
+  });
+
+  yesBtn.addEventListener("click", () => {
+  main.innerHTML = `
+    <div class="love-card">
+      <h3>💌 For you, my love <3</h3>
+      <p>
+        I have smth for you.
+        <br><br>
+
+        <a href="https://open.spotify.com/playlist/41ZuGwrjXp5rXHUXY7Jtpy?si=f39018d0ee5e4e5e"
+           target="_blank"
+           style="color:#f39ac1; text-decoration:none;">
+          listen to this PLS BRO.
+        </a>
+
+        <br><br>
+
+        <a href="letter.html"
+           style="color:#f39ac1; text-decoration:none;">
+          open this when you’re ready 💌
+        </a>
+      </p>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
